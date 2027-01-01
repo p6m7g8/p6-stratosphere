@@ -1,15 +1,14 @@
 name: Build
 
+# The p6df flavor with shellcheck left on, as this repo ran it before flavors.
+# The flavor turns it off only until the dotfiles fleet passes it.
 on:
   pull_request: {}
-  workflow_dispatch: {}
-
-  # The merge queue needs `build` to report on the queue ref. merge_group is not
-  # dispatching org-wide, so mirror the push-on-queue-ref trigger the review
-  # workflows already use.
   push:
     branches:
       - gh-readonly-queue/**
+  merge_group: {}
+  workflow_dispatch: {}
 
 jobs:
   build:
